@@ -1,0 +1,142 @@
+/*
+ * @theme custom
+ * @author kcat
+ */
+
+@import "gaia";
+
+body {
+  background-color: #FAFAFA !important;
+}
+
+/* Gaiaテーマの右上から左下への斜め線を完全に削除 */
+section {
+  background-image: none !important;
+  background: #FAFAFA !important;
+}
+
+section::before,
+section::after::before {
+  content: none !important;
+  background: none !important;
+  background-image: none !important;
+  border: none !important;
+  display: none !important;
+}
+
+section.top::before,
+section.normal::before {
+  display: none !important;
+}
+
+/* フッター・ページ番号のスタイル */
+section::after {
+  color: #FAFAFA !important;
+  background-color: #9dacc8 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 20% !important;
+  height: 50px !important;
+  font-size: 80% !important;
+  padding: 0px 20px !important;
+  content: attr(data-marpit-pagination)" / " attr(data-marpit-pagination-total);
+  position: absolute !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 2 !important;
+}
+
+/* トップページではフッターとページ番号を非表示 */
+section.top footer,
+section.top::after {
+  display: none !important;
+}
+
+section.top {
+  color: rgb(0, 0, 0) !important;
+}
+
+.detail {
+  font-size: 0.8rem !important;
+  margin-top: 50px !important;
+  text-align: center !important;
+}
+
+.detail ul li {
+  list-style: none !important;
+  margin-bottom: 5px !important;
+}
+
+section.top h1 {
+  font-size: 1.8rem !important;
+  margin-top: 150px !important;
+  margin-bottom: 20px !important;
+  text-align: center !important;
+}
+
+section.top h2 {
+  font-size: 1.0rem !important;
+  margin-top: 30px !important;
+  text-align: center !important;
+  padding-bottom: 30px !important;
+  border-bottom: 1px solid #000000 !important;
+}
+
+footer {
+  color: #FAFAFA;
+  background-color: #9dacc8;
+  height: 50px;
+  font-size: 80%;
+  padding: 0px 20px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% - 150px);
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+/* 基本セクションスタイル */
+section {
+  background-color: #FAFAFA;
+  font-size: 32px;
+  font-family: sans-serif, "Hiragino Kaku Gothic ProN", Meiryo;
+  padding: 40px 50px;
+}
+
+/* トップページ（class指定が必要） */
+section.top {
+  padding: 40px 50px !important;
+}
+
+/* 通常ページ */
+section.normal {
+  padding: 40px 50px !important;
+}
+
+section.normal {
+  color: rgb(0, 0, 0) !important;
+}
+
+section.normal h2 {
+  font-size: 50px !important;
+  width: 100% !important;
+  border-bottom: 2px solid #000000 !important;
+  margin-bottom: -10px !important;
+}
+
+section.normal h3 {
+  font-size: 1.5rem !important;
+}
+
+section.normal h4 {
+  font-size: 1.0rem !important;
+}
+
+/* 画像中央揃え */
+img[alt~="center"] {
+  display: block;
+  margin: 0 auto;
+}
