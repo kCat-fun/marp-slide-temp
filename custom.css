@@ -1,142 +1,312 @@
-/*
- * @theme custom
- * @author kcat
- */
+/* @theme custom */
 
-@import "gaia";
+@import "default";
 
-body {
-  background-color: #FAFAFA !important;
+/* ============================================
+   CSS Variables
+   ============================================ */
+:root {
+  --color-primary: #34607d;
+  --color-primary-light: #4d7a99;
+  --color-primary-dark: #243d50;
+  --color-accent: #5a8fad;
+  --color-bg: #ffffff;
+  --color-bg-sub: #f5f7f9;
+  --color-text: #2e3440;
+  --color-text-light: #6b7280;
+  --color-border: #d4dce4;
+  --color-code-bg: #f0f3f6;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Meiryo", sans-serif;
 }
 
-/* Gaiaテーマの右上から左下への斜め線を完全に削除 */
+/* ============================================
+   Base Slide
+   ============================================ */
 section {
-  background-image: none !important;
-  background: #FAFAFA !important;
+  position: relative;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 100px 60px 60px;
+  justify-content: center;
+  line-height: 1.7;
+  font-size: 26px;
+  background-image:
+    /* Top accent bar */
+    linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%),
+    /* Arc ring: top-right */
+    radial-gradient(circle 220px at 105% -5%,
+      transparent 120px, rgba(52, 96, 125, 0.07) 122px, rgba(52, 96, 125, 0.07) 124px, transparent 126px,
+      transparent 170px, rgba(90, 143, 173, 0.05) 172px, rgba(90, 143, 173, 0.05) 174px, transparent 176px),
+    /* Arc ring: bottom-left */
+    radial-gradient(circle 160px at -5% 105%,
+      transparent 100px, rgba(52, 96, 125, 0.05) 102px, rgba(52, 96, 125, 0.05) 104px, transparent 106px);
+  background-size: 100% 4px, auto, auto;
+  background-position: top left;
+  background-repeat: no-repeat;
 }
 
-section::before,
-section::after::before {
-  content: none !important;
-  background: none !important;
-  background-image: none !important;
-  border: none !important;
-  display: none !important;
+/* h2 is pinned to the top via absolute positioning */
+section > h2 {
+  position: absolute;
+  top: 50px;
+  left: 60px;
+  right: 60px;
+  margin: 0;
 }
 
-section.top::before,
-section.normal::before {
-  display: none !important;
-}
-
-/* フッター・ページ番号のスタイル */
-section::after {
-  color: #FAFAFA !important;
-  background-color: #9dacc8 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  width: 20% !important;
-  height: 50px !important;
-  font-size: 80% !important;
-  padding: 0px 20px !important;
-  content: attr(data-marpit-pagination)" / " attr(data-marpit-pagination-total);
-  position: absolute !important;
-  bottom: 0 !important;
-  right: 0 !important;
-  z-index: 2 !important;
-}
-
-/* トップページではフッターとページ番号を非表示 */
-section.top footer,
-section.top::after {
-  display: none !important;
-}
-
+/* ============================================
+   Title Slide (top class)
+   ============================================ */
 section.top {
-  color: rgb(0, 0, 0) !important;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: var(--color-bg-sub);
+  color: var(--color-text);
+  padding: 60px 80px;
+  background-image:
+    /* Bottom accent bar gradient */
+    linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%),
+    /* Arc ring: top-right */
+    radial-gradient(circle 180px at 100% 0%,
+      transparent 100px, rgba(52, 96, 125, 0.08) 102px, rgba(52, 96, 125, 0.08) 104px, transparent 106px,
+      transparent 140px, rgba(90, 143, 173, 0.05) 142px, rgba(90, 143, 173, 0.05) 144px, transparent 146px),
+    /* Arc ring: bottom-left */
+    radial-gradient(circle 150px at 0% 100%,
+      transparent 80px, rgba(52, 96, 125, 0.06) 82px, rgba(52, 96, 125, 0.06) 84px, transparent 86px,
+      transparent 115px, rgba(90, 143, 173, 0.04) 117px, rgba(90, 143, 173, 0.04) 119px, transparent 121px);
+  background-size: 100% 4px, auto, auto;
+  background-position: bottom left, top right, bottom left;
+  background-repeat: no-repeat;
 }
 
-.detail {
-  font-size: 0.8rem !important;
-  margin-top: 50px !important;
-  text-align: center !important;
-}
-
-.detail ul li {
-  list-style: none !important;
-  margin-bottom: 5px !important;
+section.top > h2 {
+  position: static;
 }
 
 section.top h1 {
-  font-size: 1.8rem !important;
-  margin-top: 150px !important;
-  margin-bottom: 20px !important;
-  text-align: center !important;
+  font-size: 2.4em;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  border: none;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 section.top h2 {
-  font-size: 1.0rem !important;
-  margin-top: 30px !important;
-  text-align: center !important;
-  padding-bottom: 30px !important;
-  border-bottom: 1px solid #000000 !important;
+  font-size: 1.0em;
+  font-weight: 400;
+  color: var(--color-text-light);
+  border: none;
+  margin-top: 12px;
+  margin-bottom: 28px;
+  padding: 0;
+  letter-spacing: 0.06em;
 }
 
+section.top .detail {
+  margin-top: 16px;
+  font-size: 0.75em;
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+}
+
+section.top .detail ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+section.top .detail li {
+  margin: 4px 0;
+}
+
+/* ============================================
+   Normal Slide Headings
+   ============================================ */
+section h2 {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+section h3 {
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-top: 16px;
+  margin-bottom: 10px;
+}
+
+/* ============================================
+   Text & Links
+   ============================================ */
+section strong {
+  color: var(--color-primary-dark);
+}
+
+section a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+section a:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+/* ============================================
+   Lists
+   ============================================ */
+section ul,
+section ol {
+  margin-left: 0.3em;
+  padding-left: 1.4em;
+}
+
+section li {
+  margin-bottom: 6px;
+}
+
+section li::marker {
+  color: var(--color-accent);
+}
+
+/* ============================================
+   Code
+   ============================================ */
+section code {
+  background-color: var(--color-code-bg);
+  color: var(--color-primary-dark);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: "Source Code Pro", "Fira Code", "Consolas", monospace;
+}
+
+section pre {
+  background-color: #f0f3f6;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 14px 0;
+}
+
+section pre code {
+  background-color: transparent;
+  color: var(--color-text);
+  padding: 0;
+  font-size: 0.78em;
+  line-height: 1.6;
+}
+
+/* ============================================
+   Table
+   ============================================ */
+section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.9em;
+}
+
+section table th {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 16px;
+  text-align: left;
+}
+
+section table th:first-child {
+  border-radius: 6px 0 0 0;
+}
+
+section table th:last-child {
+  border-radius: 0 6px 0 0;
+}
+
+section table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+section table tr:nth-child(even) td {
+  background-color: var(--color-bg-sub);
+}
+
+section table tr:last-child td:first-child {
+  border-radius: 0 0 0 6px;
+}
+
+section table tr:last-child td:last-child {
+  border-radius: 0 0 6px 0;
+}
+
+/* ============================================
+   Blockquote
+   ============================================ */
+section blockquote {
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-bg-sub);
+  padding: 12px 20px;
+  margin: 14px 0;
+  border-radius: 0 6px 6px 0;
+  color: var(--color-text-light);
+  font-size: 0.95em;
+}
+
+/* ============================================
+   Image
+   ============================================ */
+section img {
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* ============================================
+   Footer & Page Number
+   ============================================ */
+header,
 footer {
-  color: #FAFAFA;
-  background-color: #9dacc8;
-  height: 50px;
-  font-size: 80%;
-  padding: 0px 20px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: calc(100% - 150px);
-  display: flex;
-  align-items: center;
-  z-index: 1;
+  color: var(--color-text-light);
+  font-size: 14px;
 }
 
-/* 基本セクションスタイル */
-section {
-  background-color: #FAFAFA;
-  font-size: 32px;
-  font-family: sans-serif, "Hiragino Kaku Gothic ProN", Meiryo;
-  padding: 40px 50px;
+section::after {
+  color: var(--color-text-light);
+  font-size: 14px;
 }
 
-/* トップページ（class指定が必要） */
-section.top {
-  padding: 40px 50px !important;
+/* Title slide: hide footer & page number */
+section.top footer,
+section.top::after {
+  display: none;
 }
 
-/* 通常ページ */
-section.normal {
-  padding: 40px 50px !important;
+/* ============================================
+   Emphasis (em / italic)
+   ============================================ */
+section em {
+  color: var(--color-text-light);
+  font-style: italic;
 }
 
-section.normal {
-  color: rgb(0, 0, 0) !important;
-}
-
-section.normal h2 {
-  font-size: 50px !important;
-  width: 100% !important;
-  border-bottom: 2px solid #000000 !important;
-  margin-bottom: -10px !important;
-}
-
-section.normal h3 {
-  font-size: 1.5rem !important;
-}
-
-section.normal h4 {
-  font-size: 1.0rem !important;
-}
-
-/* 画像中央揃え */
-img[alt~="center"] {
-  display: block;
-  margin: 0 auto;
+/* ============================================
+   Horizontal Rule
+   ============================================ */
+section hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 20px 0;
 }

@@ -1,10 +1,9 @@
-version: '3.8'
-
-
 services:
   marp:
     build: .
     image: local/marp-cli:latest
+    init: true
+    network_mode: host
     user: root
     volumes:
     - ./:/slides:rw

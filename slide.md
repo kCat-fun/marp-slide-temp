@@ -3,7 +3,7 @@ marp: true
 title: 中間発表
 size: 16:9
 theme: custom
-footer: "yyyy/mm/dd"
+footer: ""
 paginate: true
 ---
 

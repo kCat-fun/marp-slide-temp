@@ -31,7 +31,7 @@ html: $(OUTDIR) ## HTMLファイルを生成 (例: make html SLIDE=slides.md)
 
 # Serve with live preview on host port 8080
 serve: ## リアルタイムプレビューを起動 (例: make serve PORT=8080)
-	docker compose run --rm -p 8080:8080 $(SERVICE) --server . --theme $(THEME) --html --allow-local-files --port 8080
+	docker compose run --rm $(SERVICE) --server . --theme $(THEME) --html --allow-local-files
 
 # Stop all running marp-cli containers
 stop: ## Dockerコンテナを停止
